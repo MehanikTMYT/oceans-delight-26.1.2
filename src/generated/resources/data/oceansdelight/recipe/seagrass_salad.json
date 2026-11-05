@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:seagrass"
-    },
-    {
-      "item": "minecraft:bowl"
-    }
+    "minecraft:seagrass",
+    "minecraft:bowl"
   ],
   "result": {
     "count": 1,

@@ -3,136 +3,83 @@ package com.scouter.oceansdelight.items;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
+/**
+ * PORT(26.1): FoodProperties.Builder lost {@code effect()} and {@code fast()} in Minecraft 26.1 -
+ * eating effects and eat speed moved to the {@link Consumable} data component. Each entry below
+ * therefore carries both halves of the original single builder, preserving the exact nutrition,
+ * saturation, effect, probability and eat-speed values of the 1.21.1 release.
+ */
 public class ODFoods {
 
     public static final int BRIEF_DURATION = 600;    // 30 seconds
     public static final int SHORT_DURATION = 1200;    // 1 minute
     public static final int MEDIUM_DURATION = 3600;    // 3 minutes
     public static final int LONG_DURATION = 6000;    // 5 minutes
-    public static final FoodProperties TENTACLES = new FoodProperties.Builder()
-            .nutrition(3)
-            .saturationModifier(0.3F)
-            .effect(() -> new MobEffectInstance(MobEffects.BLINDNESS, BRIEF_DURATION, 0), 1.0F)
-            .build();
 
-    public static final FoodProperties CUT_TENTACLES = new FoodProperties.Builder()
-            .nutrition(1)
-            .saturationModifier(0.1F)
-            .build();
+    /** A food item: nutrition/saturation half plus the Consumable half (eat speed + effects). */
+    public record ODFood(FoodProperties food, Consumable consumable) {}
 
-    public static final FoodProperties SQUID_RINGS = new FoodProperties.Builder()
-            .nutrition(5)
-            .saturationModifier(0.5F)
-            .build();
+    public static final ODFood TENTACLES = effect(3, 0.3F,
+            new MobEffectInstance(MobEffects.BLINDNESS, BRIEF_DURATION, 0), 1.0F);
+    public static final ODFood CUT_TENTACLES = plain(1, 0.1F);
+    public static final ODFood SQUID_RINGS = plain(5, 0.5F);
+    public static final ODFood TENTACLE_ON_A_STICK = plain(3, 0.3F);
+    public static final ODFood BAKED_TENTACLE_ON_A_STICK = plain(6, 0.6F);
+    public static final ODFood STUFFED_SQUID = effect(5, 0.2F,
+            new MobEffectInstance(MobEffects.BLINDNESS, BRIEF_DURATION, 0), 1.0F);
+    public static final ODFood COOKED_STUFFED_SQUID = effect(8, 0.3F,
+            new MobEffectInstance(ModEffects.COMFORT, SHORT_DURATION, 0), 1.0F);
+    public static final ODFood GUARDIAN_TAIL = plain(2, 0.2F);
+    public static final ODFood COOKED_GUARDIAN_TAIL = plain(6, 0.4F);
+    public static final ODFood BOWL_OF_GUARDIAN_SOUP = effect(15, 0.8F,
+            new MobEffectInstance(ModEffects.COMFORT, MEDIUM_DURATION, 0), 1.0F);
+    public static final ODFood ELDER_GUARDIAN_SLAB = plain(9, 0.4F);
+    // PORT(26.1): MobEffects.DIG_SLOWDOWN was renamed to MINING_FATIGUE.
+    public static final ODFood ELDER_GUARDIAN_SLICE = effect(1, 0.1F,
+            new MobEffectInstance(MobEffects.MINING_FATIGUE, 3000, 0), 0.5F);
+    public static final ODFood COOKED_ELDER_GUARDIAN_SLICE = fast(3, 0.3F);
+    public static final ODFood ELDER_GUARDIAN_ROLL = plain(7, 0.6F);
+    public static final ODFood CABBAGE_WRAPPED_ELDER_GUARDIAN = effect(15, 1F,
+            new MobEffectInstance(ModEffects.COMFORT, BRIEF_DURATION, 0), 1.0F);
+    public static final ODFood FUGU_SLICE = fast(1, 0.1F);
+    public static final ODFood FUGU_ROLL = plain(7, 0.6F);
+    public static final ODFood BRAISED_SEA_PICKLE = plain(8, 0.5F);
+    public static final ODFood STUFFED_COD = plain(3, 0.2F);
+    public static final ODFood KELP_CRUSTED_COD = plain(5, 0.6F);
+    public static final ODFood COOKED_STUFFED_COD = effect(6, 0.8F,
+            new MobEffectInstance(ModEffects.COMFORT, BRIEF_DURATION, 0), 1.0F);
+    public static final ODFood HONEY_FRIED_KELP = alwaysEdibleFast(4, 0.1F);
+    public static final ODFood SEAGRASS_SALAD = plain(2, 0.4F);
 
-    public static final FoodProperties TENTACLE_ON_A_STICK = new FoodProperties.Builder()
-            .nutrition(3)
-            .saturationModifier(0.3F)
-            .build();
+    private static FoodProperties.Builder builder(int nutrition, float saturation) {
+        return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation);
+    }
 
-    public static final FoodProperties BAKED_TENTACLE_ON_A_STICK = new FoodProperties.Builder()
-            .nutrition(6)
-            .saturationModifier(0.6F)
-            .build();
+    private static ODFood plain(int nutrition, float saturation) {
+        return new ODFood(builder(nutrition, saturation).build(), Consumables.DEFAULT_FOOD);
+    }
 
-    public static final FoodProperties STUFFED_SQUID = new FoodProperties.Builder()
-            .nutrition(5)
-            .saturationModifier(0.2F)
-            .effect(() -> new MobEffectInstance(MobEffects.BLINDNESS, BRIEF_DURATION, 0), 1.0F)
-            .build();
+    private static ODFood effect(int nutrition, float saturation, MobEffectInstance effect, float probability) {
+        return new ODFood(builder(nutrition, saturation).build(),
+                Consumable.builder()
+                        .onConsume(new ApplyStatusEffectsConsumeEffect(effect, probability))
+                        .build());
+    }
 
-    public static final FoodProperties COOKED_STUFFED_SQUID = new FoodProperties.Builder()
-            .nutrition(8)
-            .saturationModifier(0.3F)
-            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, SHORT_DURATION, 0), 1.0F)
-            .build();
+    /** Replaces the 1.21.1 {@code FoodProperties.Builder#fast()} (0.8s eat time). */
+    private static ODFood fast(int nutrition, float saturation) {
+        return new ODFood(builder(nutrition, saturation).build(),
+                Consumable.builder().consumeSeconds(0.8F).build());
+    }
 
-    public static final FoodProperties GUARDIAN_TAIL = new FoodProperties.Builder()
-            .nutrition(2)
-            .saturationModifier(0.2F)
-            .build();
-
-    public static final FoodProperties COOKED_GUARDIAN_TAIL = new FoodProperties.Builder()
-            .nutrition(6)
-            .saturationModifier(0.4F)
-            .build();
-
-    public static final FoodProperties BOWL_OF_GUARDIAN_SOUP = new FoodProperties.Builder()
-            .nutrition(15)
-            .saturationModifier(0.8F)
-            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, MEDIUM_DURATION, 0), 1.0F)
-            .build();
-    public static final FoodProperties ELDER_GUARDIAN_SLAB = new FoodProperties.Builder()
-            .nutrition(9)
-            .saturationModifier(0.4F)
-            .build();
-
-    public static final FoodProperties ELDER_GUARDIAN_SLICE = new FoodProperties.Builder()
-            .nutrition(1)
-            .saturationModifier(0.1F)
-            .effect(() -> new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 3000, 0), 0.5F)
-            .build();
-
-    public static final FoodProperties COOKED_ELDER_GUARDIAN_SLICE = new FoodProperties.Builder()
-            .nutrition(3)
-            .saturationModifier(0.3F)
-            .fast()
-            .build();
-    public static final FoodProperties ELDER_GUARDIAN_ROLL = new FoodProperties.Builder()
-            .nutrition(7)
-            .saturationModifier(0.6F)
-            .build();
-
-    public static final FoodProperties CABBAGE_WRAPPED_ELDER_GUARDIAN = new FoodProperties.Builder()
-            .nutrition(15)
-            .saturationModifier(1F)
-            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, BRIEF_DURATION, 0), 1.0F)
-            .build();
-
-    public static final FoodProperties BRAISED_SEA_PICKLE = new FoodProperties.Builder()
-            .nutrition(8)
-            .saturationModifier(0.5F)
-            .build();
-
-    public static final FoodProperties FUGU_SLICE = new FoodProperties.Builder()
-            .nutrition(1)
-            .saturationModifier(0.1F)
-            .fast()
-            .build();
-    public static final FoodProperties STUFFED_COD = new FoodProperties.Builder()
-            .nutrition(3)
-            .saturationModifier(0.2F)
-            .build();
-
-    public static final FoodProperties KELP_CRUSTED_COD = new FoodProperties.Builder()
-            .nutrition(5)
-            .saturationModifier(0.6F)
-            //.effect(() -> new MobEffectInstance(MobEffects.WATER_BREATHING, BRIEF_DURATION, 0), 1.0F)
-            .build();
-
-    public static final FoodProperties COOKED_STUFFED_COD = new FoodProperties.Builder()
-            .nutrition(6)
-            .saturationModifier(0.8F)
-            .effect(() -> new MobEffectInstance(ModEffects.COMFORT, BRIEF_DURATION, 0), 1.0F)
-            .build();
-
-    public static final FoodProperties HONEY_FRIED_KELP = new FoodProperties.Builder()
-            .nutrition(4)
-            .saturationModifier(0.1F)
-            .alwaysEdible()
-            .fast()
-            .build();
-
-    public static final FoodProperties SEAGRASS_SALAD = new FoodProperties.Builder()
-            .nutrition(2)
-            .saturationModifier(0.4F)
-            .build();
-    public static final FoodProperties FUGU_ROLL = new FoodProperties.Builder()
-            .nutrition(7)
-            .saturationModifier(0.6F)
-            .build();
+    private static ODFood alwaysEdibleFast(int nutrition, float saturation) {
+        return new ODFood(builder(nutrition, saturation).alwaysEdible().build(),
+                Consumable.builder().consumeSeconds(0.8F).build());
+    }
 }
-
-

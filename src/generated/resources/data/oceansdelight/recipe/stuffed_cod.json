@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:kelp"
-    },
-    {
-      "tag": "c:crops/onion"
-    },
-    {
-      "tag": "c:crops/tomato"
-    },
-    {
-      "item": "minecraft:brown_mushroom"
-    },
-    {
-      "item": "farmersdelight:rope"
-    },
-    {
-      "item": "minecraft:cod"
-    }
+    "minecraft:kelp",
+    "#c:crops/onion",
+    "#c:crops/tomato",
+    "minecraft:brown_mushroom",
+    "farmersdelight:rope",
+    "minecraft:cod"
   ],
   "result": {
     "count": 1,

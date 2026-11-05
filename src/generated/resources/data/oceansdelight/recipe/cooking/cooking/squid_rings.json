@@ -6,12 +6,8 @@
   },
   "experience": 0.35,
   "ingredients": [
-    {
-      "item": "oceansdelight:cut_tentacles"
-    },
-    {
-      "tag": "c:foods/dough"
-    }
+    "oceansdelight:cut_tentacles",
+    "#c:foods/dough"
   ],
   "recipe_book_tab": "meals",
   "result": {

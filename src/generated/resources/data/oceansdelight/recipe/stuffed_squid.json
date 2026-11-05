@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "oceansdelight:tentacles"
-    },
-    {
-      "item": "farmersdelight:rice"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "oceansdelight:tentacles",
+    "farmersdelight:rice",
+    "minecraft:kelp"
   ],
   "result": {
     "count": 1,

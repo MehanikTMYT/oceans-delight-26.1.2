@@ -5,7 +5,7 @@
 		"1": "oceansdelight:block/guardian_soup",
 		"particle": "oceansdelight:block/guardian_soup",
 		"tray_side": "farmersdelight:block/tray_bottom",
-		"tray_top": "farmersdelight:block/tray_pie_leftover"
+		"tray_top": "oceansdelight:block/tray_pie_leftover"
 	},
 	"elements": [
 		{

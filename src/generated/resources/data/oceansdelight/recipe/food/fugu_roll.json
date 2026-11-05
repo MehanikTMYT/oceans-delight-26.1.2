@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "oceansdelight:fugu_slice"
-    },
-    {
-      "item": "oceansdelight:fugu_slice"
-    },
-    {
-      "item": "farmersdelight:cooked_rice"
-    }
+    "oceansdelight:fugu_slice",
+    "oceansdelight:fugu_slice",
+    "farmersdelight:cooked_rice"
   ],
   "result": {
     "count": 1,

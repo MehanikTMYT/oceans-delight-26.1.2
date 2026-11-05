@@ -2,12 +2,8 @@
   "type": "farmersdelight:cooking",
   "experience": 0.35,
   "ingredients": [
-    {
-      "item": "minecraft:honey_bottle"
-    },
-    {
-      "item": "minecraft:dried_kelp"
-    }
+    "minecraft:honey_bottle",
+    "minecraft:dried_kelp"
   ],
   "recipe_book_tab": "meals",
   "result": {

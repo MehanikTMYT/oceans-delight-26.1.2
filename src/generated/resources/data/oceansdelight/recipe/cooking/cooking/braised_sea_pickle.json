@@ -6,15 +6,9 @@
   },
   "experience": 0.35,
   "ingredients": [
-    {
-      "item": "minecraft:sea_pickle"
-    },
-    {
-      "item": "minecraft:brown_mushroom"
-    },
-    {
-      "item": "minecraft:brown_mushroom"
-    }
+    "minecraft:sea_pickle",
+    "minecraft:brown_mushroom",
+    "minecraft:brown_mushroom"
   ],
   "recipe_book_tab": "meals",
   "result": {

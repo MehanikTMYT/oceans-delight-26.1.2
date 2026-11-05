@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:stick"
-    },
-    {
-      "item": "oceansdelight:tentacles"
-    }
+    "minecraft:stick",
+    "oceansdelight:tentacles"
   ],
   "result": {
     "count": 1,

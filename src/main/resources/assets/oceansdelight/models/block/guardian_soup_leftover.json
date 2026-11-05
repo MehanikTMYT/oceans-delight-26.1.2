@@ -3,8 +3,8 @@
   "parent": "block/block",
   "textures": {
     "tray_side": "farmersdelight:block/tray_bottom",
-    "particle": "farmersdelight:block/tray_pie_leftover",
-    "tray_top": "farmersdelight:block/tray_pie_leftover"
+    "particle": "oceansdelight:block/tray_pie_leftover",
+    "tray_top": "oceansdelight:block/tray_pie_leftover"
   },
   "elements": [
     {

@@ -2,15 +2,9 @@
   "type": "farmersdelight:cooking",
   "experience": 0.35,
   "ingredients": [
-    {
-      "item": "farmersdelight:cod_slice"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:kelp"
-    }
+    "farmersdelight:cod_slice",
+    "#c:eggs",
+    "minecraft:kelp"
   ],
   "recipe_book_tab": "meals",
   "result": {
