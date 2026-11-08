@@ -22,7 +22,7 @@ if (providers.gradleProperty('platformClasspath').isPresent()) {
 }
 dependencies {
     // Farmer's Delight is a hard gameplay dependency (FeastBlock, ModItems, ModEffects, recipe types).
-    compileOnly files(providers.gradleProperty('farmersDelightJar').getOrElse('../pack-libs/fd/farmersdelight-1.3.3-fix7-26.1.2.jar'))
+    compileOnly files(providers.gradleProperty('farmersDelightJar').getOrElse('../../pack-libs/fd/farmersdelight-1.3.3-fix7-26.1.2.jar'))
 }
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
