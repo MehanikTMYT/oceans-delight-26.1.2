@@ -1,6 +1,7 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.gradle.userdev' version '7.1.38' apply false
+    // ModDevGradle 2.x — fleet build-system convention (same plugin as Farmer's Delight 26.1.2).
+    id 'net.neoforged.moddev' version '2.0.148' apply false
 }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 version = project.mod_version
@@ -8,16 +9,17 @@ group = project.mod_group_id
 base { archivesName = 'oceansdelight' }
 repositories { mavenLocal(); mavenCentral() }
 // Reuse an already-built exact target NeoForge classpath on the fleet build host.
-// Omit this property for a standalone NeoGradle build.
+// Omit this property for a standalone ModDevGradle build.
 if (providers.gradleProperty('platformClasspath').isPresent()) {
     dependencies { compileOnly files(file(providers.gradleProperty('platformClasspath').get()).readLines()) }
 } else {
-    apply plugin: 'net.neoforged.gradle.userdev'
-    dependencies { implementation "net.neoforged:neoforge:" + project.neo_version }
-    runs {
-        configureEach { modSource project.sourceSets.main }
-        client {}
-        server { argument '--nogui' }
+    apply plugin: 'net.neoforged.moddev'
+    neoForge {
+        version = project.neo_version
+        runs {
+            client { client() }
+            server { server(); programArgument '--nogui' }
+        }
     }
 }
 dependencies {
